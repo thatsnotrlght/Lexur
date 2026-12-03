@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lexur</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header class="brand">
+    <img src="icons/48.png" width="34" height="34" alt="">
+    <h1>Lexur</h1>
+  </header>
+  <nav aria-label="Lexur views">
+    <button type="button" id="translate-view" aria-controls="translate-panel" aria-pressed="true">Translate</button>
+    <button type="button" id="review-view" aria-controls="review-panel" aria-pressed="false">Review <span id="count">0</span></button>
+  </nav>
+  <main>
+    <section id="translate-panel" aria-labelledby="translate-view">
+      <form id="translation-form">
+        <div class="languages">
+          <label>From <select id="source"></select></label>
+          <span aria-hidden="true">→</span>
+          <label>To <select id="target"></select></label>
+        </div>
+        <label for="text">Text to translate</label>
+        <textarea id="text" rows="3" maxlength="500" dir="auto" aria-describedby="selection-tip" placeholder="Type or paste a word or phrase"></textarea>
+        <p class="hint" id="selection-tip">Highlight text on a webpage and reopen Lexur to bring it here.</p>
+        <button class="primary" id="translate" type="submit" disabled>Translate</button>
+      </form>
+      <section id="result" class="card" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">Translation</h2>
+        <p id="translation" dir="auto"></p>
+        <button class="secondary" id="save" type="button">Save for review</button>
+      </section>
+    </section>
+    <section id="review-panel" aria-labelledby="review-view" hidden>
+      <p id="empty">Save a translation to start reviewing your vocabulary.</p>
+      <article id="flashcard" class="card" hidden>
+        <p class="hint" id="card-position"></p>
+        <p class="prompt" id="card-text" dir="auto"></p>
+        <p id="card-answer" dir="auto" hidden></p>
+        <button id="reveal" class="primary" type="button" aria-controls="card-answer" aria-expanded="false">Show translation</button>
+        <div class="review-actions">
+          <button id="previous" type="button">Previous</button>
+          <button id="remove" type="button">Remove</button>
+          <button id="next" type="button">Next</button>
+        </div>
+      </article>
+    </section>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>

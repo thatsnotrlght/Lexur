@@ -1,0 +1,142 @@
+* { 
+  box-sizing: border-box; 
+}
+
+[hidden] { 
+  display: none !important; 
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  background: #f7f8fc;
+  color: #171a31;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+
+.brand { 
+  display: flex; align-items: center; gap: 10px; padding: 15px 18px 12px; 
+}
+
+h1 { 
+  margin: 0; font-size: 23px; letter-spacing: -.6px; 
+}
+
+nav { 
+  display: flex; gap: 4px; border-bottom: 1px solid #dfe2ef; padding: 0 18px; 
+}
+
+nav button {
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  color: #565b76;
+}
+
+nav button[aria-pressed="true"] { 
+  border-bottom-color: #4635b1; color: #4635b1; 
+}
+
+#count { 
+  margin-left: 3px; 
+}
+
+main { 
+  padding: 16px 18px; 
+}
+
+.languages { 
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 8px; margin-bottom: 12px; 
+}
+
+.languages span { 
+  padding-bottom: 9px; 
+}
+
+label { 
+  display: block; font-weight: 650; 
+}
+
+select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 1px solid #c9cee0;
+  border-radius: 9px;
+  padding: 8px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+textarea { 
+  resize: vertical; min-height: 68px; max-height: 145px; 
+}
+
+p { 
+  margin: 0 0 10px; overflow-wrap: anywhere; 
+}
+
+.hint { 
+  color: #565b76; font-size: 12px; margin-top: 6px; 
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 10px;
+  background: #e9eafa;
+  color: #302383;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { 
+  filter: brightness(.93); 
+}
+
+button:disabled { 
+  cursor: default; opacity: .56; 
+}
+
+:focus-visible { 
+  outline: 2px solid #5b48cc; outline-offset: 2px; 
+}
+
+.primary { 
+  width: 100%; background: #4635b1; color: white; 
+}
+
+.card { 
+  margin-top: 12px; padding: 12px; border: 1px solid #dfe2ef; border-radius: 12px; background: white; 
+}
+
+#flashcard { 
+  margin-top: 0; 
+}
+
+.card h2 { 
+  margin: 0 0 4px; font-size: 12px; color: #565b76; 
+}
+
+.card .prompt, #translation { 
+  font-size: 17px; font-weight: 650; 
+}
+
+.review-actions { 
+  display: flex; justify-content: space-between; gap: 6px; margin-top: 8px; 
+}
+
+#status { 
+  color: #565b76; margin: 0; 
+}
+
+#status:not(:empty) { 
+  margin-top: 10px; 
+}
+
+#status[data-error] { 
+  color: #982826; 
+}
+
