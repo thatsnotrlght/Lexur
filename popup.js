@@ -6,7 +6,6 @@ const input = byId("text");
 const translate = byId("translate");
 const save = byId("save");
 const status = byId("status");
-const selectionTip = byId("selection-tip");
 const languageNames = new Intl.DisplayNames(["en"], { type: "language" });
 const languageCodes = [
   "ar", "bg", "bn", "cs", "da", "de", "el", "en", "es", "fi", "fr", "he",
@@ -31,6 +30,48 @@ function clearResult() {
   announce();
 }
 
+// language detection function
+let detectionRequest = 0;
+
+async function detectSourceLanguage(text) {
+    const request = ++detectionRequest;
+
+    if (!text.trim()) {
+        source.value = "auto";
+        return;
+    }
+
+    try {
+        const result = await chrome.i18n.detectLanguage(text);
+
+        if (request !== detectionRequest) return;
+
+        const detected = result.languages[0];
+
+        if (
+            result.isReliable &&
+            detected &&
+            languageCodes.includes(detected.language)
+        ) {
+            source.value = detected.language;
+
+            console.log(
+                "Detected language:",
+                languageNames.of(detected.language)
+            );
+        } else {
+            source.value = "auto";
+        }
+
+    } catch (error) {
+        if (request !== detectionRequest) return;
+
+        console.error("Language detection failed:", error);
+        source.value = "auto";
+    }
+}
+
+// language detection to highlighted text
 async function loadSelection() {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -47,36 +88,45 @@ async function loadSelection() {
 
     if (!selection?.result || input.value) return;
     if (selection.result.length > input.maxLength) {
-      selectionTip.textContent = "Select 500 characters or fewer, or paste a shorter passage here.";
+      announce("Select 500 characters or fewer, or paste a shorter passage here.", true);
       return;
     }
     input.value = selection.result;
-    selectionTip.textContent = "Text from your selection. You can edit it before translating.";
+
+    await detectSourceLanguage(input.value);
   } catch {
-    selectionTip.textContent = "Selection is unavailable on this page. Type or paste text to translate.";
+    announce("Selection is unavailable on this page. Type or paste text to translate.");
   }
 }
 
 async function initialize() {
   for (const select of [source, target]) {
-    for (const code of languageCodes) select.add(new Option(languageNames.of(code), code));
+    for (const code of languageCodes) 
+      select.add(new Option(languageNames.of(code), code));
   }
 
-  source.value = "es";
+  source.add(new Option("Detected Language", "auto"), 0);
+
+  
+  source.value = "auto";
   target.value = "en";
   source.disabled = true;
   target.disabled = true;
   try {
-    const settings = await chrome.storage.local.get(["sourceLanguage", "targetLanguage"]);
-    if (languageCodes.includes(settings.sourceLanguage)) source.value = settings.sourceLanguage;
-    if (languageCodes.includes(settings.targetLanguage)) target.value = settings.targetLanguage;
+    const settings = await chrome.storage.local.get(["targetLanguage"]);
+    if (languageCodes.includes(settings.targetLanguage)) {
+        target.value = settings.targetLanguage;
+    }
+
     await refreshCards();
+
   } catch {
-    announce("Lexur could not load its local settings or vocabulary.", true);
+      announce("Lexur could not load its local settings or vocabulary.", true);
+
   } finally {
-    translate.disabled = false;
-    source.disabled = false;
-    target.disabled = false;
+      translate.disabled = false;
+      source.disabled = false;
+      target.disabled = false;
   }
 
   await loadSelection();
@@ -224,6 +274,21 @@ form.addEventListener("submit", async (event) => {
 });
 
 form.addEventListener("input", clearResult);
+
+// allows auto detection in input
+let detectionTimer;
+
+input.addEventListener("input", () => {
+    clearTimeout(detectionTimer);
+    detectionRequest++;
+
+    source.value = "auto";
+
+    detectionTimer = setTimeout(() => {
+        detectSourceLanguage(input.value);
+    }, 400);
+});
+
 for (const select of [source, target]) {
   select.addEventListener("change", () => {
     chrome.storage.local.set({ sourceLanguage: source.value, targetLanguage: target.value })

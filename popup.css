@@ -11,7 +11,9 @@ body {
   margin: 0;
   background: #f7f8fc;
   color: #171a31;
-  font: 14px/1.45 system-ui, sans-serif;
+  /* font: 14px/1.45 system-ui, sans-serif; */
+  font: 14px/1.45 "Andale Mono", monospace;
+
 }
 
 .brand { 
@@ -34,7 +36,8 @@ nav button {
 }
 
 nav button[aria-pressed="true"] { 
-  border-bottom-color: #4635b1; color: #4635b1; 
+  /* border-bottom-color: #4635b1; 
+  color: #4635b1;  */
 }
 
 #count { 
@@ -46,7 +49,21 @@ main {
 }
 
 .languages { 
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 8px; margin-bottom: 12px; 
+  display: grid; 
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); 
+  align-items: center; 
+  gap: 8px; 
+  margin-bottom: 12px; 
+  /* border: 2px solid; */
+
+  /* border-color:red; */
+  /* background-color: red; */
+}
+
+.languages select {
+    margin-top: 0;
+    min-width: 0;
+    height: 36px;
 }
 
 .languages span { 
@@ -54,7 +71,8 @@ main {
 }
 
 label { 
-  display: block; font-weight: 650; 
+  display: block; 
+  font-weight: 550; 
 }
 
 select, textarea {
@@ -62,15 +80,21 @@ select, textarea {
   width: 100%;
   margin-top: 4px;
   border: 1px solid #c9cee0;
-  border-radius: 9px;
+  border-radius: 6px;
   padding: 8px;
   color: inherit;
   background: #fff;
   font: inherit;
+  /* border-color: red; */
 }
 
 textarea { 
-  resize: vertical; min-height: 68px; max-height: 145px; 
+  /* resize: vertical;  */
+  resize: none;
+  height:180px;
+  overflow-y: auto;
+  /* min-height: 68px; 
+  max-height: 145px;  */
 }
 
 p { 
@@ -83,10 +107,11 @@ p {
 
 button {
   border: 0;
-  border-radius: 9px;
+  border-radius: 6px;
   padding: 8px 10px;
   background: #e9eafa;
-  color: #302383;
+  /* color: #302383; */
+  /* color: orange; */
   font: inherit;
   font-weight: 650;
   cursor: pointer;
@@ -101,15 +126,23 @@ button:disabled {
 }
 
 :focus-visible { 
-  outline: 2px solid #5b48cc; outline-offset: 2px; 
+  outline: 2px solid #5b48cc; 
+  outline-offset: 2px; 
 }
 
 .primary { 
-  width: 100%; background: #4635b1; color: white; 
+  width: 100%; 
+  /* background: #4635b1;  */
+  color: white; 
 }
 
 .card { 
-  margin-top: 12px; padding: 12px; border: 1px solid #dfe2ef; border-radius: 12px; background: white; 
+  margin-top: 12px; 
+  padding: 12px; 
+  border: 1px solid #dfe2ef; 
+  border-radius: 5px; 
+  background: white; 
+  border-color:orange;
 }
 
 #flashcard { 

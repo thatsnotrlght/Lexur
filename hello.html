@@ -20,13 +20,15 @@
     <section id="translate-panel" aria-labelledby="translate-view">
       <form id="translation-form">
         <div class="languages">
-          <label>From <select id="source"></select></label>
-          <span aria-hidden="true">→</span>
-          <label>To <select id="target"></select></label>
+            <select id="source" aria-label="Source language"></select>
+          <!-- <label>Detected Language <select id="source"></select></label> -->
+          <button id="swap" type="button" aria-label="Swap languages" title="Swap languages" disabled>
+            <span aria-hidden="true">&#8644;</span>
+          </button>
+            <select id="target" aria-label="Target language"></select>
         </div>
-        <label for="text">Text to translate</label>
-        <textarea id="text" rows="3" maxlength="500" dir="auto" aria-describedby="selection-tip" placeholder="Type or paste a word or phrase"></textarea>
-        <p class="hint" id="selection-tip">Highlight text on a webpage and reopen Lexur to bring it here.</p>
+        <!-- <label for="text">Text to translate</label> -->
+        <textarea id="text" rows="3" maxlength="500" dir="auto" aria-label="Text to translate" placeholder="Highlight or type your text"></textarea>
         <button class="primary" id="translate" type="submit" disabled>Translate</button>
       </form>
       <section id="result" class="card" aria-labelledby="result-title" hidden>
@@ -41,7 +43,7 @@
         <p class="hint" id="card-position"></p>
         <p class="prompt" id="card-text" dir="auto"></p>
         <p id="card-answer" dir="auto" hidden></p>
-        <button id="reveal" class="primary" type="button" aria-controls="card-answer" aria-expanded="false">Show translation</button>
+        <button id="reveal" class="secondary" type="button" aria-controls="card-answer" aria-expanded="false">Show translation</button>
         <div class="review-actions">
           <button id="previous" type="button">Previous</button>
           <button id="remove" type="button">Remove</button>
