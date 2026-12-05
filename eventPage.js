@@ -24,6 +24,11 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
             files: ["content.js"]
         });
 
+        await chrome.scripting.insertCSS({
+            target: { tabId: tab.id },
+            files: ["content.css"]
+        });
+
     } catch (error) {
         console.error("Script injection failed:", error);
     }

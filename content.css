@@ -1,0 +1,9 @@
+::highlight(lexur-hover) {
+    background-color: rgba(139, 92, 246, 0.22);
+}
+
+.lexur-translated {
+    text-decoration: underline dashed;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
