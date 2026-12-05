@@ -6,8 +6,25 @@ chrome.runtime.onInstalled.addListener(() => {
     });
 });
 
-chrome.contextMenus.onClicked.addListener((info, tab) => {
-    if (info.menuItemId === "translate") {
-        console.log("Selected text:", info.selectionText);
+chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+    if (info.menuItemId !== "translate" || !tab?.id) {
+        return;
     }
-})
+
+    if (info.isEditable) {
+        return;
+    }
+
+    try {
+        await chrome.scripting.executeScript({
+            target: {
+                tabId: tab.id,
+                frameIds: [info.frameId ?? 0]
+            },
+            files: ["content.js"]
+        });
+
+    } catch (error) {
+        console.error("Script injection failed:", error);
+    }
+});
